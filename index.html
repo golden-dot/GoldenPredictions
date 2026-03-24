@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://rpc.bradbury.genlayer.com https://studio.genlayer.com; img-src 'self' data:;">
+
+    <title>GoldenPredictions | AI Oracles</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "genlayer-js": "https://esm.sh/genlayer-js@0.23.1",
+            "viem": "https://esm.sh/viem"
+        }
+    }
+    </script>
+
+    <script type="module">
+        import * as GenLayerLib from 'https://esm.sh/genlayer-js@0.23.1';
+        window.genlayer = GenLayerLib; 
+        console.log("✅ Library is now globally accessible!");
+    </script>
+</head>
+
+<body class="dark-theme">
+    <div class="glass-container">
+        <header>
+            <div class="logo">Golden<span>Predictions</span></div>
+            <div class="header-right">
+                <div class="theme-switch-wrapper">
+                    <label class="theme-switch" for="checkbox">
+                        <input type="checkbox" id="checkbox" />
+                        <div class="slider round"></div>
+                    </label>
+                    <span id="theme-label">Dark Mode</span>
+                </div>
+                <div class="user-stats">
+                    <span id="balance-display">Loading...</span>
+                    <div class="status-dot"></div>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <section class="control-panel">
+                <h3>Wallet Dashboard</h3>
+                <div class="glass-container" style="margin-bottom: 20px; padding: 20px;">
+                    <div id="wallet-ui">
+                        <p id="user-address-display" style="font-size: 0.7rem; font-family: monospace; color: var(--text-dim); word-break: break-all;">No wallet detected.</p>
+                        
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button id="create-wallet-btn" class="btn-primary" style="margin-top: 10px; padding: 8px;">Create New Wallet</button>
+                            <button onclick="downloadKey()" class="btn-secondary" style="margin-top: 10px; padding: 8px; font-size: 0.8rem;">Backup Key</button>
+                            <button onclick="logout()" class="btn-danger" style="margin-top: 10px; padding: 8px; font-size: 0.8rem; background: #ef4444;">Logout</button>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Place New Bet</h3>
+                <div class="input-group">
+                    <label for="opp-addr">Opponent Address</label>
+                    <input type="text" id="opp-addr" placeholder="0x...">
+                </div>
+                <div class="input-group">
+                    <label for="bet-amt">Bet Amount (GLR)</label>
+                    <input type="number" id="bet-amt" placeholder="100">
+                </div>
+                <div class="input-group">
+                    <label for="event-desc">The Event Outcome</label>
+                    <textarea id="event-desc" placeholder="e.g. Will Bitcoin hit $100k?"></textarea>
+                </div>
+                <div class="input-group">
+                    <label for="source-url">Trusted Source URL</label>
+                    <input type="text" id="source-url" placeholder="https://coinmarketcap.com">
+                </div>
+                
+                <button class="btn-primary" id="place-bet-btn">Deploy to GenLayer</button>
+
+                </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
